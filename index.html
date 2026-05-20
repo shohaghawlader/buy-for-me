@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2577,6 +2578,153 @@
     }
   }
 
+
+
+  /* ============ ORDER DETAILS FORM ============ */
+  .order-details-form {
+    width: min(100%, 900px);
+    margin: 0 auto 32px;
+    padding: 18px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.86) 100%);
+    border: 1px solid rgba(255,255,255,0.82);
+    border-radius: 24px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.65) inset,
+      0 40px 80px -20px rgba(11, 42, 91, 0.25),
+      0 20px 40px -10px rgba(225, 29, 46, 0.15);
+    backdrop-filter: blur(20px);
+    position: relative;
+    transition: all 0.4s;
+  }
+  .order-details-form::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, var(--brand-red), var(--brand-navy));
+    border-radius: 26px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .order-details-form:focus-within::before { opacity: 0.25; }
+  .order-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .order-field {
+    text-align: left;
+  }
+  .order-field-full {
+    grid-column: 1 / -1;
+  }
+  .order-field label {
+    display: block;
+    margin: 0 0 7px 4px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-navy);
+  }
+  .order-field input {
+    width: 100%;
+    min-height: 54px;
+    border: 1px solid var(--line-strong);
+    outline: none;
+    border-radius: 15px;
+    padding: 15px 16px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    transition: all 0.25s;
+  }
+  .order-field input:focus {
+    border-color: rgba(225, 29, 46, 0.45);
+    box-shadow: 0 0 0 4px rgba(225, 29, 46, 0.10);
+    background: #fff;
+  }
+  .order-field input[type="file"] {
+    padding: 13px 14px;
+  }
+  .order-link-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.72);
+    padding: 0 14px;
+    transition: all 0.25s;
+  }
+  .order-link-row:focus-within {
+    border-color: rgba(225, 29, 46, 0.45);
+    box-shadow: 0 0 0 4px rgba(225, 29, 46, 0.10);
+    background: #fff;
+  }
+  .order-link-row .icon {
+    display: inline-flex;
+    color: var(--brand-navy);
+    opacity: 0.72;
+    flex-shrink: 0;
+  }
+  .order-link-row input {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .order-link-row input:focus {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+  .order-submit {
+    width: 100%;
+    min-height: 56px;
+    margin-top: 14px;
+    background: linear-gradient(135deg, var(--brand-red) 0%, var(--brand-red-soft) 100%);
+    color: #fff;
+    padding: 17px 28px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 10px 24px var(--brand-red-glow), 0 0 0 1px rgba(255,255,255,0.2) inset;
+  }
+  .order-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px var(--brand-red-glow), 0 0 0 1px rgba(255,255,255,0.3) inset;
+    gap: 12px;
+  }
+  .order-submit[disabled] {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+  }
+  .order-status {
+    min-height: 22px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brand-navy);
+    text-align: center;
+  }
+  .order-status.error { color: var(--brand-red); }
+  .order-status.success { color: #2E7D32; }
+
+  @media (max-width: 720px) {
+    .order-details-form { padding: 14px; border-radius: 18px; }
+    .order-grid { grid-template-columns: 1fr; gap: 12px; }
+    .order-link-row .icon { display: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -2685,17 +2833,46 @@
       <div class="spotlight-eyebrow">— Start Your Order —</div>
       <h2>Just paste a product link.<br/>We <em>handle the rest.</em></h2>
 
-      <!-- URL input — focal element -->
-      <form class="url-box" id="order-form">
-        <span class="icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        </span>
-        <label class="sr-only" for="product-link">Product link</label>
-        <input id="product-link" name="product-link" type="url" inputmode="url" autocomplete="url" required placeholder="Paste your product link from Amazon, eBay, Walmart…" />
-        <button type="submit">
+      <!-- Order request form -->
+      <form class="order-details-form" id="order-form" action="send-order.php" method="post" enctype="multipart/form-data">
+        <div class="order-grid">
+          <div class="order-field">
+            <label for="customer-name">Name</label>
+            <input id="customer-name" name="name" type="text" autocomplete="name" required placeholder="Your full name" />
+          </div>
+
+          <div class="order-field">
+            <label for="customer-email">Email</label>
+            <input id="customer-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="order-field">
+            <label for="customer-phone">Phone Number</label>
+            <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+880 1XXX-XXXXXX" />
+          </div>
+
+          <div class="order-field">
+            <label for="product-image">Product Image</label>
+            <input id="product-image" name="product_image" type="file" accept="image/*" />
+          </div>
+
+          <div class="order-field order-field-full">
+            <label for="product-link">Product Link</label>
+            <div class="order-link-row">
+              <span class="icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </span>
+              <input id="product-link" name="product_link" type="url" inputmode="url" autocomplete="url" required placeholder="Paste your product link from Amazon, eBay, Walmart…" />
+            </div>
+          </div>
+        </div>
+
+        <button class="order-submit" type="submit">
           Create Order
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </button>
+
+        <p class="order-status" id="order-status" role="status" aria-live="polite"></p>
       </form>
 
       <!-- 3 Steps in boxes -->
@@ -3193,26 +3370,54 @@
     });
   }
 
-  // URL box submit
+  // Order form submit: sends details to backend, then backend emails admins + customer
   const orderForm = document.querySelector('#order-form');
+  const orderStatus = document.querySelector('#order-status');
 
   if (orderForm) {
-    orderForm.addEventListener('submit', (event) => {
+    orderForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
-      const input = document.querySelector('#product-link');
-      let url = input.value.trim();
+      const productLinkInput = orderForm.querySelector('#product-link');
+      const submitBtn = orderForm.querySelector('.order-submit');
+      let url = productLinkInput.value.trim();
 
       if (!url) {
-        input.focus();
+        productLinkInput.focus();
         return;
       }
 
       if (!/^https?:\/\//i.test(url)) {
         url = 'https://' + url;
+        productLinkInput.value = url;
       }
 
-      window.open('https://wa.me/?text=' + encodeURIComponent('Hi, I want to order this product: ' + url), '_blank');
+      const formData = new FormData(orderForm);
+      submitBtn.disabled = true;
+      orderStatus.className = 'order-status';
+      orderStatus.textContent = 'Submitting your order request...';
+
+      try {
+        const response = await fetch(orderForm.action, {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'Something went wrong. Please try again.');
+        }
+
+        orderStatus.className = 'order-status success';
+        orderStatus.textContent = 'Thank you! Your order request has been submitted. Please check your email.';
+        orderForm.reset();
+      } catch (error) {
+        orderStatus.className = 'order-status error';
+        orderStatus.textContent = error.message || 'Could not submit. Please try again.';
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
   }
 
