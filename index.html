@@ -2834,7 +2834,12 @@
       <h2>Just paste a product link.<br/>We <em>handle the rest.</em></h2>
 
       <!-- Order request form -->
-      <form class="order-details-form" id="order-form" action="send-order.php" method="post" enctype="multipart/form-data">
+      <form class="order-details-form" id="order-form" action="https://formsubmit.co/shohag@goglobalbd.net" method="POST">
+        <!-- FormSubmit settings: replace emails before publishing -->
+        <input type="hidden" name="_subject" value="New Buy For Me Order">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_cc" value="shohag@goglobalbd.net,asif@goglobalbd.net">
+        <input type="hidden" name="_autoresponse" value="Thank you for your order request. We received your product link and our team will contact you soon with the final quote.">
         <div class="order-grid">
           <div class="order-field">
             <label for="customer-name">Name</label>
@@ -2849,11 +2854,6 @@
           <div class="order-field">
             <label for="customer-phone">Phone Number</label>
             <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+880 1XXX-XXXXXX" />
-          </div>
-
-          <div class="order-field">
-            <label for="product-image">Product Image</label>
-            <input id="product-image" name="product_image" type="file" accept="image/*" />
           </div>
 
           <div class="order-field order-field-full">
@@ -2871,8 +2871,6 @@
           Create Order
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </button>
-
-        <p class="order-status" id="order-status" role="status" aria-live="polite"></p>
       </form>
 
       <!-- 3 Steps in boxes -->
@@ -3370,53 +3368,16 @@
     });
   }
 
-  // Order form submit: sends details to backend, then backend emails admins + customer
+  // Order form submit: normalize product URL, then submit normally to FormSubmit
   const orderForm = document.querySelector('#order-form');
-  const orderStatus = document.querySelector('#order-status');
 
   if (orderForm) {
-    orderForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-
+    orderForm.addEventListener('submit', () => {
       const productLinkInput = orderForm.querySelector('#product-link');
-      const submitBtn = orderForm.querySelector('.order-submit');
       let url = productLinkInput.value.trim();
 
-      if (!url) {
-        productLinkInput.focus();
-        return;
-      }
-
-      if (!/^https?:\/\//i.test(url)) {
-        url = 'https://' + url;
-        productLinkInput.value = url;
-      }
-
-      const formData = new FormData(orderForm);
-      submitBtn.disabled = true;
-      orderStatus.className = 'order-status';
-      orderStatus.textContent = 'Submitting your order request...';
-
-      try {
-        const response = await fetch(orderForm.action, {
-          method: 'POST',
-          body: formData
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-          throw new Error(result.message || 'Something went wrong. Please try again.');
-        }
-
-        orderStatus.className = 'order-status success';
-        orderStatus.textContent = 'Thank you! Your order request has been submitted. Please check your email.';
-        orderForm.reset();
-      } catch (error) {
-        orderStatus.className = 'order-status error';
-        orderStatus.textContent = error.message || 'Could not submit. Please try again.';
-      } finally {
-        submitBtn.disabled = false;
+      if (url && !/^https?:\/\//i.test(url)) {
+        productLinkInput.value = 'https://' + url;
       }
     });
   }
